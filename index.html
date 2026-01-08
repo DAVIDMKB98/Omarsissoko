@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omar Sissoko | Styliste & Tailleur - Kinshasa, RDC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS pour une gestion facile des couleurs et typographies */
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #1a1a1a;
+            --accent-gold: #d4af37;
+            --accent-brown: #8b4513;
+            --neutral-beige: #f5f1e8;
+            --neutral-white: #ffffff;
+            --light-gray: #f0f0f0;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            --transition-slow: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-normal: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-fast: 0.2s ease;
+        }
+        
+        /* Réinitialisation et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--primary-black);
+            background-color: var(--neutral-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            font-family: var(--font-sans);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-black);
+            color: var(--neutral-white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-black);
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            border-radius: 4px;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Animations de base */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: var(--transition-normal);
+            background-color: rgba(255, 255, 255, 0);
+        }
+        
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-black);
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--accent-gold);
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 40px;
+        }
+        
+        nav a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: width var(--transition-normal);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-black);
+        }
+        
+        /* Section Hero */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.4)), 
+                        url('https://i.im.ge/2026/01/07/GrXaCa.pro.jpeg') no-repeat center center/cover;
+            color: var(--neutral-white);
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            overflow: hidden;
+        }
+        
+        .hero-title span {
+            color: var(--accent-gold);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+        
+        /* Section À propos */
+        .about {
+            background-color: var(--neutral-beige);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            margin-bottom: 30px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--accent-gold);
+            z-index: -1;
+        }
+        
+        /* Section Services */
+        .services {
+            background-color: var(--neutral-white);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background-color: var(--neutral-white);
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: var(--transition-normal);
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            border-color: var(--accent-gold);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            color: #666;
+        }
+        
+        /* Section Portfolio */
+        .portfolio {
+            background-color: var(--neutral-beige);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+            cursor: pointer;
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.85), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-overlay h3 {
+            color: var(--neutral-white);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            transition: transform var(--transition-normal);
+        }
+        
+        .portfolio-overlay p {
+            color: #ccc;
+            transform: translateY(20px);
+            transition: transform var(--transition-normal) 0.1s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay h3,
+        .portfolio-item:hover .portfolio-overlay p {
+            transform: translateY(0);
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+        
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .lightbox-close:hover {
+            color: var(--accent-gold);
+        }
+        
+        /* Section Contact */
+        .contact {
+            background-color: var(--neutral-white);
+            text-align: center;
+        }
+        
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            margin: 40px 0;
+        }
+        
+        .contact-info p {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info .location {
+            color: var(--accent-brown);
+            font-weight: 500;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: var(--transition-normal);
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary-black);
+            color: var(--neutral-white);
+            transform: translateY(-5px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-black);
+            color: var(--neutral-white);
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        
+        .footer-logo span {
+            color: var(--accent-gold);
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3.8rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background-color: var(--neutral-white);
+                padding: 100px 40px;
+                transition: right var(--transition-normal);
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav.active {
+                right: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.85rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Omar<span>Sissoko</span></a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="nav">
+                <ul>
+                    <li><a href="#hero">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Hero -->
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <h1 class="hero-title fade-in">Omar <span>Sissoko</span></h1>
+            <h2 class="hero-subtitle fade-in">Styliste & Tailleur</h2>
+            <p class="hero-description fade-in">
+                Excellence en couture sur mesure, mariage parfait entre tradition africaine et modernité. Créateur d'élégance à Kinshasa, où chaque vêtement raconte une histoire d'authenticité et de savoir-faire.
+            </p>
+            <a href="photo/1.jpg" target="_blank" class="btn btn-primary btn-whatsapp fade-in">
+                <i class="fab fa-whatsapp"></i> Contactez via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title slide-in-left">À propos de moi</h2>
+                    <p class="slide-in-left">
+                        Originaire de Kinshasa, je suis Omar Sissoko, styliste et tailleur passionné par l'art de la couture depuis plus de 15 ans. Mon parcours m'a amené à perfectionner mon savoir-faire entre tradition africaine et esthétique contemporaine.
+                    </p>
+                    <p class="slide-in-left">
+                        Chaque création est pour moi une œuvre unique, conçue avec une attention méticuleuse aux détails et un profond respect pour le tissu et la forme. Je crois en une mode qui honore les racines culturelles tout en embrassant l'innovation.
+                    </p>
+                    <p class="slide-in-left">
+                        Mon atelier à Kinshasa est un espace où l'artisanat rencontre la créativité, où chaque client repart avec une tenue qui ne fait pas que lui aller parfaitement, mais qui exprime également son identité et son essence.
+                    </p>
+                </div>
+                <div class="about-image slide-in-right">
+                    <img src="photo/1.jpg" alt="Omar Sissoko atelier">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Services -->
+    <section class="section services" id="services">
+        <div class="container">
+            <h2 class="section-title fade-in">Mes Services</h2>
+            <p class="section-subtitle fade-in">Excellence et savoir-faire pour chaque création</p>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Couture sur mesure</h3>
+                    <p>Vêtements parfaitement ajustés à vos mesures, conçus selon vos préférences et besoins spécifiques.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Mode homme & femme</h3>
+                    <p>Créations élégantes pour tous les genres, alliant style contemporain et influences culturelles.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Tenues traditionnelles & modernes</h3>
+                    <p>Harmonie entre héritage culturel et design contemporain pour des tenues uniques et significatives.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h3>Tenues pour événements</h3>
+                    <p>Robes de soirée, costumes de cérémonie et tenues spéciales pour vos moments les plus importants.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Conseil en mode</h3>
+                    <p>Guidance personnalisée pour développer votre style et choisir les tenues qui vous représentent le mieux.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Portfolio -->
+    <section class="section portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title fade-in">Portfolio</h2>
+            <p class="section-subtitle fade-in">Quelques-unes de mes réalisations</p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item fade-in">
+                    <img src="photo/3.png" alt="Costume sur mesure homme" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Costume sur mesure</h3>
+                        <p>Style contemporain avec influences africaines</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item fade-in">
+                    <img src="photo/4.jpg" alt="Robe de soirée" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Robe de soirée</h3>
+                        <p>Création unique pour événement spécial</p>
+                    </div>
+                </div>
+                
+                   <div class="portfolio-item fade-in">
+                    <img src="photo/5.jpg" alt="Robe de soirée" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Robe de soirée</h3>
+                        <p>Création unique pour événement spécial</p>
+                    </div>
+                </div>
+                
+                   <div class="portfolio-item fade-in">
+                    <img src="photo/6.jpg" alt="Robe de soirée" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Robe de soirée</h3>
+                        <p>Création unique pour événement spécial</p>
+                    </div>
+                </div>
+                
+                   <div class="portfolio-item fade-in">
+                    <img src="photo/7.jpg" alt="Robe de soirée" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Robe de soirée</h3>
+                        <p>Création unique pour événement spécial</p>
+                    </div>
+                </div>
+                
+                   <div class="portfolio-item fade-in">
+                    <img src="photo/11.jpg" alt="Robe de soirée" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Robe de soirée</h3>
+                        <p>Création unique pour événement spécial</p>
+                    </div>
+                </div>
+                
+                     <div class="portfolio-item fade-in">
+                    <img src="photo/8.jpg" alt="Robe de soirée" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Robe de soirée</h3>
+                        <p>Création unique pour événement spécial</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item fade-in">
+                    <img src="photo/9.jpg" alt="Tenue traditionnelle africaine" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Tenue traditionnelle</h3>
+                        <p>Hommage aux textiles et motifs africains</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item fade-in">
+                    <img src="photo/10.jpg" alt="Ensemble moderne femme" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>Ensemble moderne</h3>
+                        <p>Style contemporain pour la femme africaine d'aujourd'hui</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox pour images du portfolio -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img class="lightbox-content" id="lightboxImage" src="" alt="">
+    </div>
+
+    <!-- Section Contact -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="contact-content fade-in">
+                <h2 class="section-title">Travaillons ensemble</h2>
+                <p class="section-subtitle">Discutons de votre prochain projet de style</p>
+                
+                <div class="contact-info">
+                    <p>Contactez-moi pour une consultation personnalisée</p>
+                    <p class="location">Kinshasa, République Démocratique du Congo</p>
+                </div>
+                
+                <a href="https://wa.me/243000000000?text=Bonjour%20Omar%2C%20je%20suis%20intéressé%20par%20vos%20services%20de%20stylisme" target="_blank" class="btn btn-primary btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Contactez via WhatsApp
+                </a>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/opsissok" class="social-link" target="_blank">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" target="_blank">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Omar<span>Sissoko</span></div>
+                <p>Styliste & Tailleur | Créateur d'élégance</p>
+                <p class="copyright">© 2026 Omar Sissoko. Tous droits réservés. Kinshasa, RDC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tous les scripts sont intégrés dans un seul fichier HTML
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Elements DOM
+            const header = document.getElementById('header');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const nav = document.getElementById('nav');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxClose = document.getElementById('lightboxClose');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const fadeElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
+            
+            // Gestion du header au scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                // Animation au scroll pour les éléments
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            });
+            
+            // Menu mobile
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = nav.classList.contains('active') ? 
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Fermer le menu mobile en cliquant sur un lien
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    nav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // Lightbox pour les images du portfolio
+            portfolioItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const imgSrc = this.querySelector('img').getAttribute('src');
+                    lightboxImage.setAttribute('src', imgSrc);
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Fermer la lightbox
+            lightboxClose.addEventListener('click', function() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Fermer la lightbox en cliquant en dehors de l'image
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Animation initiale des éléments
+            setTimeout(() => {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            }, 300);
+            
+            // Animation d'entrée de la section Hero
+            const heroTitle = document.querySelector('.hero-title');
+            const heroSubtitle = document.querySelector('.hero-subtitle');
+            const heroDescription = document.querySelector('.hero-description');
+            const heroButton = document.querySelector('.hero .btn');
+            
+            setTimeout(() => heroTitle.classList.add('visible'), 200);
+            setTimeout(() => heroSubtitle.classList.add('visible'), 500);
+            setTimeout(() => heroDescription.classList.add('visible'), 800);
+            setTimeout(() => heroButton.classList.add('visible'), 1100);
+            
+            // Effets de survol améliorés pour les cartes de service
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.service-icon');
+                    icon.style.transform = 'scale(1.1) rotate(5deg)';
+                    icon.style.transition = 'transform 0.4s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.service-icon');
+                    icon.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+            
+            // Effet de défilement fluide pour les ancres
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Effet de parallaxe pour la section Hero
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero');
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
